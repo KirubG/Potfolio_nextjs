@@ -1,4 +1,26 @@
-import { figma, reactjs, nodejs, javascript, css, git, html, mongodb, redux, tailwind, typescript, threejs, web,mobile, backend, creator  } from "@/assets";
+import {
+  figma,
+  reactjs,
+  nodejs,
+  javascript,
+  css,
+  git,
+  html,
+  mongodb,
+  redux,
+  tailwind,
+  typescript,
+  threejs,
+  web,
+  mobile,
+  backend,
+  creator,
+  hoobank,
+  shirt,
+  moviecard,
+  portfolio,
+  note,
+} from "@/assets";
 
 const technologies = [
   // Inner orbit
@@ -37,5 +59,139 @@ const services = [
   },
 ];
 
+const frontEndProjects = [
+  {
+    name: "Hoobank Landing Page",
+    description:
+      "A modern, responsive landing page designed for Hoobank, a fictional digital banking platform.",
+    tags: [
+      {
+        name: "react",
+        color: "text-green-700",
+      },
+      {
+        name: "tailwind",
+        color: "text-blue-700",
+      },
+    ],
+    image: hoobank,
+    live_url: "https://hoobank-three-sigma.vercel.app/",
+    source_code_link: "https://github.com/KirubG/Hoobank",
+  },
+  {
+    name: "3D Shirt customizer",
+    description:
+      "An interactive web application that allows users to design and personalize shirts in real time using a 3D model.",
+    tags: [
+      {
+        name: "react",
+        color: "text-green-700",
+      },
+      {
+        name: "threejs",
+        color: "text-black",
+      },
+      {
+        name: "tailwind",
+        color: "text-blue-700",
+      },
+    ],
+    image: shirt,
+    live_url: "https://3dshirt-k.vercel.app/",
+    source_code_link: "https://github.com/KirubG/3dshirt",
+  },
+  {
+    name: "Movie finder",
+    description:
+      "A dynamic web application that helps users search, explore, and discover movies effortlessly.",
+    tags: [
+      {
+        name: "react",
+        color: "text-green-700",
+      },
+      {
+        name: "TMDB",
+        color: "text-black",
+      },
+      {
+        name: "tailwind",
+        color: "text-blue-700",
+      },
+    ],
+    image: moviecard,
+    live_url: "https://moviecard-eight.vercel.app/",
+    source_code_link: "https://github.com/KirubG/moviecard",
+  },
+  {
+    name: "3D Developer Portfolio",
+    description:
+      "An immersive, interactive portfolio website showcasing skills, projects, and experience through engaging 3D visuals.",
+    tags: [
+      {
+        name: "react",
+        color: "text-green-700",
+      },
+      {
+        name: "threejs",
+        color: "text-black",
+      },
+      {
+        name: "tailwind",
+        color: "text-blue-700",
+      },
+    ],
+    image: portfolio,
+    live_url: "https://3d-portfolio-delta-orcin.vercel.app/",
+    source_code_link: "https://github.com/KirubG/3d-portfolio",
+  },
+];
 
-export {technologies, services}
+const fullStackProjects = [
+  {
+    name: "Trip Guide",
+    description:
+      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars",
+    tags: [
+      {
+        name: "react",
+        color: "bg-blue",
+      },
+      {
+        name: "threejs",
+        color: "bg-black",
+      },
+      {
+        name: "tailwind",
+        color: "bg-blue-100",
+      },
+    ],
+    image: portfolio,
+    live_url: "https://3d-portfolio-delta-orcin.vercel.app//",
+    source_code_link: "https://github.com/KirubG/3d-portfolio",
+  },
+  {
+    name: "Note App",
+    description:
+      "A simple yet powerful application for creating, editing, and organizing notes efficiently.",
+    tags: [
+      {
+        name: "react",
+        color: "text-green-700",
+      },
+      {
+        name: "mongodb",
+        color: "text-green-500",
+      },
+      {
+        name: "tailwind",
+        color: "text-blue-700",
+      },
+    ],
+    image: note,
+    live_url: "https://note-web-app-rho.vercel.app/",
+    source_code_link: "https://github.com/KirubG/note-web-app/",
+  },
+  
+];
+
+export { technologies, services, frontEndProjects, fullStackProjects };

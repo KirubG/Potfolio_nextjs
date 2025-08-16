@@ -1,4 +1,3 @@
-import logo from "./logo.svg";
 import backend from "./backend.png";
 import creator from "./creator.png";
 import mobile from "./mobile.png";
@@ -26,12 +25,13 @@ import shopify from "./company/shopify.png";
 import starbucks from "./company/starbucks.png";
 import tesla from "./company/tesla.png";
 
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
-
+import hoobank from "./hoobank.png";
+import moviecard from "./Moviecard.png";
+import note from "./note.png";
+import shirt from "./shirt.png";
+import portfolio from "./portfolio.png"
+import live from "./live.png"
 export {
-  logo,
   backend,
   creator,
   mobile,
@@ -56,7 +56,10 @@ export {
   shopify,
   starbucks,
   tesla,
-  carrent,
-  jobit,
-  tripguide,
+  hoobank,
+  moviecard,
+  note,
+  shirt,
+  portfolio,
+  live,
 };

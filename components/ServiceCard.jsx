@@ -1,4 +1,4 @@
-import { Tilt } from "react-tilt";
+import Tilt from "react-parallax-tilt";
 import Image from "next/image";
 
 const ServiceCard = ({ title, icon, index }) => {
@@ -11,7 +11,7 @@ const ServiceCard = ({ title, icon, index }) => {
             scale: 1,
             speed: 450,
           }}
-          className="bg-primary-300 rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
+          className="bg-secondary-100  rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col"
         >
           <Image
             src={icon}
@@ -27,4 +27,4 @@ const ServiceCard = ({ title, icon, index }) => {
   );
 };
 
-export default ServiceCard
+export default ServiceCard;

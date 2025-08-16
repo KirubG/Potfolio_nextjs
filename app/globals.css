@@ -11,6 +11,8 @@
   --color-primary-200: #1A0B2E;
   --color-primary-300: #BE8DFF;
   --color-secondary: #7127BA;
+  --color-secondary-100: #151030;
+
 
   --font-ia: "Inknut Antiqua", serif;
 
@@ -73,7 +75,7 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --background: oklch(29.716% 0.00003 271.152);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
