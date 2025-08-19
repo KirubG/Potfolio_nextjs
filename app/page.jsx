@@ -1,5 +1,7 @@
 import OrbitalSkills from '@/components/orbital-skills'
 import About from '@/pages/About'
+import Contact from '@/pages/Contact'
+import Experience from '@/pages/Experience'
 import Hero from '@/pages/Hero'
 import Work from '@/pages/Work'
 
@@ -11,6 +13,8 @@ const page = () => {
       <Hero />
       <About />
       <Work />
+      <Experience />
+      <Contact />
     </div>
     </>
   )

@@ -48,8 +48,8 @@ export default function OrbitalSkills() {
       {/* Central orb with letter K */}
       <div className="relative z-10 opacity-15">
         {/* Main orb */}
-        <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-2xl">
-          <div className="absolute inset-2 rounded-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center">
+        <div className="relative w-24 h-24 rounded-full  flex items-center justify-center shadow-2xl">
+          <div className="absolute inset-2 rounded-full  flex items-center justify-center">
             <span className="text-white text-3xl font-bold font-ia-extrabold">
               K
             </span>

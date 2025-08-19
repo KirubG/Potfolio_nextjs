@@ -31,6 +31,10 @@ import note from "./note.png";
 import shirt from "./shirt.png";
 import portfolio from "./portfolio.png"
 import live from "./live.png"
+import cbe from "./cbe.png"
+import upwork from "./upwork.png"
+import codesoft from "./codesoft.png"
+
 export {
   backend,
   creator,
@@ -62,4 +66,7 @@ export {
   shirt,
   portfolio,
   live,
+  cbe,
+  upwork,
+  codesoft
 };
