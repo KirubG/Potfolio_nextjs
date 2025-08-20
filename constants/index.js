@@ -149,27 +149,30 @@ const frontEndProjects = [
 
 const fullStackProjects = [
   {
-    name: "Trip Guide",
+    name: "Note App",
     description:
-      "A comprehensive travel booking platform that allows users to book flights, hotels, and rental cars",
+      "A simple yet powerful application for creating, editing, and organizing notes efficiently.",
     tags: [
       {
         name: "react",
-        color: "bg-blue",
+        color: "text-green-700",
       },
       {
-        name: "threejs",
-        color: "bg-black",
+        name: "mongodb",
+        color: "text-green-500",
       },
       {
         name: "tailwind",
-        color: "bg-blue-100",
+        color: "text-blue-700",
       },
     ],
-    image: portfolio,
-    live_url: "https://3d-portfolio-delta-orcin.vercel.app//",
-    source_code_link: "https://github.com/KirubG/3d-portfolio",
+    image: note,
+    live_url: "https://note-web-app-rho.vercel.app/",
+    source_code_link: "https://github.com/KirubG/note-web-app/",
   },
+];
+
+const mobileProjects = [
   {
     name: "Note App",
     description:
@@ -192,12 +195,7 @@ const fullStackProjects = [
     live_url: "https://note-web-app-rho.vercel.app/",
     source_code_link: "https://github.com/KirubG/note-web-app/",
   },
-  
 ];
-
-
-const mobileProjects = []
-
 
 const workExperience = [
   {
@@ -253,4 +251,10 @@ const workExperience = [
     ],
   },
 ];
-export { technologies, services, frontEndProjects, fullStackProjects, workExperience };
+export {
+  technologies,
+  services,
+  frontEndProjects,
+  fullStackProjects,
+  workExperience,
+};

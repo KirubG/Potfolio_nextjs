@@ -3,8 +3,10 @@ import { WorldMap } from "@/components/ui/world-map";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 const Contact = () => {
+  let router = useRouter();
   const formRef = useRef();
   const [form, setForm] = useState({
     name: "",
@@ -21,34 +23,34 @@ const Contact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
+
     emailjs
       .send(
         "service_f6i03dc",
         "template_vthwiug",
         {
-          from_name: form.name,
-          to_name: "Kirubel Girma",
-          from_email: form.email,
-          to_email: "Kirub1896@outlook.com",
-          message: form.message,
+          name: form.name, // matches {{name}}
+          email: form.email, // matches {{email}}
+          message: form.message, // matches {{message}}
         },
         "yobCmdhJ1G88YXtTK"
       )
       .then(() => {
         setLoading(false);
-        alert("Thank you.");
+        router.push("/thank-you");
         setForm({
           name: "",
           email: "",
           message: "",
         });
-      }),
-      (error) => {
+      })
+      .catch((error) => {
         setLoading(false);
         console.log(error);
         alert("Something went wrong");
-      };
+      });
   };
+
   const inputVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i) => ({
