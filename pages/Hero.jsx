@@ -60,7 +60,7 @@ const Hero = () => {
       <div className="flex flex-col justify-center items-center mt-10 sm:mt-0 relative">
         <div className="absolute top-40 w-[40%] sm:w-[20%] h-[20%] z-[-10] white_gradient" />
         <Image
-          src="/kirub.png"
+          src="/Kirub.png"
           width={400}
           height={400}
           alt="Kirubel image"

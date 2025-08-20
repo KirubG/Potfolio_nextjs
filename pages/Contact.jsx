@@ -74,7 +74,7 @@ const Contact = () => {
             <input
               type="hidden"
               name="_next"
-              value="http://localhost:3000/thank-you"
+              value="https://kirubelgirma.vercel.app/thank-you"
             />
             <input
               type="hidden"
