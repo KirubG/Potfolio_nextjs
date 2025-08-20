@@ -1,8 +1,54 @@
 "use client";
 import { WorldMap } from "@/components/ui/world-map";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
+import { useState, useRef } from "react";
 
 const Contact = () => {
+  const formRef = useRef();
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setLoading(true);
+    emailjs
+      .send(
+        "service_f6i03dc",
+        "template_vthwiug",
+        {
+          from_name: form.name,
+          to_name: "Kirubel Girma",
+          from_email: form.email,
+          to_email: "Kirub1896@outlook.com",
+          message: form.message,
+        },
+        "yobCmdhJ1G88YXtTK"
+      )
+      .then(() => {
+        setLoading(false);
+        alert("Thank you.");
+        setForm({
+          name: "",
+          email: "",
+          message: "",
+        });
+      }),
+      (error) => {
+        setLoading(false);
+        console.log(error);
+        alert("Something went wrong");
+      };
+  };
   const inputVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: (i) => ({
@@ -59,29 +105,18 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="w-full max-w-lg bg-white/10 mt-6 backdrop-blur-md p-10 rounded-3xl shadow-xl shadow-black/40"
+          className="w-full max-w-lg bg-white/10 backdrop-blur-md p-10 rounded-3xl shadow-xl shadow-black/40"
         >
           <h1 className="font-ia-extrabold text-2xl text-white text-center mb-8">
             Get in touch
           </h1>
+
+          {/* Form */}
           <form
-            action="https://formsubmit.co/7d949721b6b4ff8da98747698ad4e2e6"
-            method="POST"
+            ref={formRef}
+            onSubmit={handleSubmit}
             className="flex flex-col gap-6"
           >
-            {/* Hidden inputs */}
-            <input type="hidden" name="_captcha" value="false" />
-            <input
-              type="hidden"
-              name="_next"
-              value="https://kirubelgirma.vercel.app/thank-you"
-            />
-            <input
-              type="hidden"
-              name="_subject"
-              value="New Contact Form Message!"
-            />
-
             {/* Name */}
             <motion.label
               variants={inputVariants}
@@ -98,12 +133,14 @@ const Contact = () => {
                 type="text"
                 name="name"
                 id="name"
+                value={form.name}
+                onChange={handleChange}
                 placeholder="What's your name?"
                 required
                 className="w-full bg-transparent border border-gray-500 py-3 px-5 
-                           placeholder:text-gray-300 text-white rounded-xl
-                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                           hover:border-blue-400 transition-all duration-300"
+                     placeholder:text-gray-300 text-white rounded-xl
+                     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                     hover:border-blue-400 transition-all duration-300"
               />
             </motion.label>
 
@@ -123,12 +160,14 @@ const Contact = () => {
                 type="email"
                 name="email"
                 id="email"
+                value={form.email}
+                onChange={handleChange}
                 placeholder="What's your email?"
                 required
                 className="w-full bg-transparent border border-gray-500 py-3 px-5 
-                           placeholder:text-gray-300 text-white rounded-xl
-                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                           hover:border-blue-400 transition-all duration-300"
+                     placeholder:text-gray-300 text-white rounded-xl
+                     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                     hover:border-blue-400 transition-all duration-300"
               />
             </motion.label>
 
@@ -148,12 +187,14 @@ const Contact = () => {
                 name="message"
                 id="message"
                 rows={6}
+                value={form.message}
+                onChange={handleChange}
                 placeholder="What do you want to say?"
                 required
                 className="w-full bg-transparent border border-gray-500 py-3 px-5 
-                           placeholder:text-gray-300 text-white rounded-xl
-                           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
-                           hover:border-blue-400 transition-all duration-300 resize-none"
+                     placeholder:text-gray-300 text-white rounded-xl
+                     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                     hover:border-blue-400 transition-all duration-300 resize-none"
               />
             </motion.label>
 
@@ -163,33 +204,36 @@ const Contact = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="w-full md:w-fit relative bg-blue-600 hover:bg-blue-700 active:bg-blue-800 py-3 px-10 self-center
-                         text-white font-bold shadow-lg shadow-blue-500/30 rounded-2xl 
-                         transition-all duration-300 group"
+                   text-white font-bold shadow-lg shadow-blue-500/30 rounded-2xl 
+                   transition-all duration-300 group"
             >
-              <span className="group-disabled:hidden">Send</span>
-              <span className="hidden group-disabled:inline-flex items-center gap-2">
-                <svg
-                  className="animate-spin h-5 w-5 text-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-                  ></path>
-                </svg>
-                Sending...
-              </span>
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <svg
+                    className="animate-spin h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                    ></path>
+                  </svg>
+                  Sending...
+                </span>
+              ) : (
+                "Send"
+              )}
             </motion.button>
           </form>
         </motion.div>
